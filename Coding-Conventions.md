@@ -2,8 +2,8 @@
 
 The coding conventions used in this project we initial specified by Prof Ruiz of SYSC5709 at Carleton University as part of the project requirements and extended with additional requirements by the project team members.
 
-* [As Defined by Project Requirements](#as_defined_by_project_requirements)
-* [Extended by Project Team](#extended_by_project_team)
+* [As Defined by Project Requirements](#as-defined-by-project-requirements)
+* [Extended by Project Team](#extended-by-project-team)
 * [Doxygen](#doxygen)
 
 ## As Defined by Project Requirements
@@ -11,18 +11,18 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 1. Variables and function names:
  1. All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
  2. Names should be self-explanatory.
- 3. Example: int size_array.
+ 3. Example: `int size_array.`
 2. Constants:
  1. All constant names should use capital letters with "_" separator.
- 2. Example: int SIZE, #define PI 3.14
+ 2. Example: `int SIZE`, `#define PI 3.14`
 3. Indentation: 4 spaces
 4. If statements:
  1. Always use curly brackets, even if there is only 1 statement.
  2. Start curly bracket at the end of the first line. The ending curly bracket should go on a new line in the same column where the if begins.  Example:
-    if (value == 1) {
-        value = 2;
-    }
-5. Place constants on the right hand side in equality/inequality check. Example: value == 1
+`if (value == 1) {
+    value = 2;
+}`
+5. Place constants on the right hand side in equality/inequality check. Example: `value == 1`
 6. Order of function parameters: Inputs, Inputs & Outputs, Outputs.
 7. Lines should be less than 80 characters (approx. and indentation does not count towards the 80 characters)
 8. File names:
@@ -37,10 +37,10 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 11. Nesting: following the same criteria as open and close brackets for if statements and loops.
 12. Soft-Coding preferred over Hard-Coding.
 13. All files must have header guards
-    #ifndef __MY_HEADER__
-    #define __MY_HEADER__
-    ...
-    #endif // __ MY_HEADER__
+`#ifndef __MY_HEADER__
+#define __MY_HEADER__
+...
+#endif // __ MY_HEADER__`
 14. Every file must include all headers it needs.
 15. Use 0 for integers, 0.0 for reals, NULL for pointers, and '\0' for chars.
 
