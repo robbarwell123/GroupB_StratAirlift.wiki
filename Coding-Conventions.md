@@ -19,9 +19,11 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 4. If statements:
  1. Always use curly brackets, even if there is only 1 statement.
  2. Start curly bracket at the end of the first line. The ending curly bracket should go on a new line in the same column where the if begins.  Example:
+
     `if (value == 1) {`
     `    value = 2;`
     `}`
+
 5. Place constants on the right hand side in equality/inequality check. Example: `value == 1`
 6. Order of function parameters: Inputs, Inputs & Outputs, Outputs.
 7. Lines should be less than 80 characters (approx. and indentation does not count towards the 80 characters)
