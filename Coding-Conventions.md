@@ -9,9 +9,9 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 ## As Defined by Project Requirements
 
 1. Variables and function names:
-  1. All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
-  2. Names should be self-explanatory.
-  3. Example: `int size_array.`
+  * All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
+  * Names should be self-explanatory.
+  * Example: `int size_array.`
 2. Constants:
  1. All constant names should use capital letters with "_" separator.
  2. Example: `int SIZE`, `#define PI 3.14`
