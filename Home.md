@@ -9,7 +9,7 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 * [Software Design[Software Design]]
 
 # Developer Documentation
-* [Coding Conventions[Coding Conventions]]
+* [[Coding Conventions]]
 * [Testing Strategy]()
 * [Output File Description]()
   * [Distance text file]()
