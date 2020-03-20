@@ -1,0 +1,35 @@
+# Software Design
+
+* [Software Purpose](#software-purpose)
+* [Requirements](#requirements)
+
+## Software Purpose
+
+### Existing Method
+
+In 2019 the strategic airlift simulator was developed to explore questions raised as part of Canada’s current defense policy: Strong, Secure, Engaged. The focus of these questions revolve around the Canadian military’s ability to deliver on promises specified on Page 81 of the defense policy. The main question currently being explored is “does Canada have enough strategic airlift capability to deliver on the promises specified on page 81 of Strong, Secure, Engaged?”. This initial development was focused on refining the model and implementing it in the Cadmium simulator. The strategic airlift simulation package allows for automatic input of configuration files; however, the simulator was only tested using defined scenarios with known end states. To further research on the strategic airlift problem requires exploration of many possible scenarios. Additionally, a future paper is envisioned to use the automatic generation of many scenarios to explore the experimental frame management problem. This paper will focus on generating the volume of scenarios required to explore the problem, while the future paper will look further into the experimental frame management problem itself. 
+
+### Proposed Solution
+
+A strategic airlift input generator will be developed to address this deficiency by being able to create scenarios automatically as defined by the user through a configuration file. The configuration file will specify the initial state of the generator, the number of locations the user wants to generate, connections to main logistic bases and the number of scenarios to generate. Further details about the initial state are captured in the requirements section. It will output scenario configuration files which the strategic airlift simulator can use to run simulations. Each scenario starts with a set of main logistical supply bases which are connected through existing flight paths. For example, there might be two locations, one in Trenton Ontario and the other in Cologne Germany which are connected. The generator will then add in random airports and connect them to the closest main logistical supply base. The result of this will be a graph that denotes the supply chain between Canada and operations around the globe for a given scenario. This software will be focused solely on the input generator as the strategic airlift simulator already exists and is out of scope for this project. 
+
+## Requirements
+
+1. Use a common list of airports on the internet to validate the generator‘s initial main logistics bases and select random airports for use in a scenario. Recommended source: https://ourairports.com/data/.
+   1. This list needs to be filtered to only include airports suitable for CC130 Hercules and CC-117 Globemaster operations. In the recommended source this is defined as airports of type medium and large.
+   2. The initial main logistics bases will be specified by ICAO airport code and associated airport information will be imported from the common list of airports. This list will also be used to validate the airport exists. If the airport is not found the program will exit with an error.
+2. Produce a random list of locations based on the common list of filtered airports combined with the generator initial state.
+3. Attach the list of generated locations to the closest main logistics base to form the final graph. Each main logistics base can be connected to any number of locations including other main logistics bases for redundancy.
+4. Calculate the shortest path between all nodes in the final graph and display the output of the shortest path between each location.
+5. Allow the user to set the generator initial state in a configuration file. This will also be used to define the initial state. For the first release the default values will be used as the static initial generator state.
+   1. The number of locations the user wants to generate along with the statistical distribution by continent;
+      1. All distributions shall add to 1.0. The default is even distribution across all continents.
+      2. The minimum number of generated locations is 1 and the maximum is 100. The default is 7.
+   2. The initial state of main logistics bases; and
+      1. The user can define any combination of valid airports from the common list as main logistics bases.
+      2. The default main logistics base list is CYTR (Trenton, Ontario) to EDDK (Cologne Germany)
+   3. The number of scenarios the user wants generated.
+      1. The minimum number of scenarios to generate is 1 and the maximum is 10 000. The default is 3.
+   4. All configuration inputs will be validated.
+6. Produce formatted output files to use as the inputs for the strategic airlift simulator. It will include an XML file describing the scenario and a text file describing the initial state for each scenario iteration.
+7. Develop further integration test cases to make sure the scenario generator functions correctly. The first release will be focused on unit testing and ensuring the process works with a single static initial state. Further tests will be required to cover the breath of initial state combinations.
