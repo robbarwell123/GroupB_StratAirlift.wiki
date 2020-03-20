@@ -9,9 +9,9 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 ## As Defined by Project Requirements
 
 1. Variables and function names:
- 1. All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
- 2. Names should be self-explanatory.
- 3. Example: `int size_array.`
+  1. All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
+  2. Names should be self-explanatory.
+  3. Example: `int size_array.`
 2. Constants:
  1. All constant names should use capital letters with "_" separator.
  2. Example: `int SIZE`, `#define PI 3.14`
@@ -19,9 +19,9 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 4. If statements:
  1. Always use curly brackets, even if there is only 1 statement.
  2. Start curly bracket at the end of the first line. The ending curly bracket should go on a new line in the same column where the if begins.  Example:
-`if (value == 1) {
-    value = 2;
-}`
+`if (value == 1) {  
+    value = 2;  
+}`  
 5. Place constants on the right hand side in equality/inequality check. Example: `value == 1`
 6. Order of function parameters: Inputs, Inputs & Outputs, Outputs.
 7. Lines should be less than 80 characters (approx. and indentation does not count towards the 80 characters)
