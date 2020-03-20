@@ -9,9 +9,9 @@ The coding conventions used in this project we initial specified by Prof Ruiz of
 ## As Defined by Project Requirements
 
 1. Variables and function names:
-  * All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
-  * Names should be self-explanatory.
-  * Example: `int size_array.`
+   1. All variable and function names should use snake style (i.e. lower-case letters and numbers and underscore).
+   2. Names should be self-explanatory.
+   3. Example: `int size_array.`
 2. Constants:
  1. All constant names should use capital letters with "_" separator.
  2. Example: `int SIZE`, `#define PI 3.14`
@@ -39,10 +39,12 @@ if (value == 1) {
 11. Nesting: following the same criteria as open and close brackets for if statements and loops.
 12. Soft-Coding preferred over Hard-Coding.
 13. All files must have header guards
-`#ifndef __MY_HEADER__
+```
+#ifndef __MY_HEADER__
 #define __MY_HEADER__
 ...
-#endif // __ MY_HEADER__`
+#endif // __ MY_HEADER__
+```
 14. Every file must include all headers it needs.
 15. Use 0 for integers, 0.0 for reals, NULL for pointers, and '\0' for chars.
 
