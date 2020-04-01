@@ -41,3 +41,5 @@ The following chart depicts the flow of the program.  Please note the following:
 1.	Features in release 1 are identified by a solid black line around the feature.  Features in release 2 are identified by a dashed blue line around the feature.
 2.	The group member responsible for a feature is listed in brackets below the feature name on the flow chart.
 3.	The main function of the feature is noted in square brackets and matches the function descriptions in the sections following the flowchart.
+
+![flowchart](https://user-images.githubusercontent.com/32127942/78173027-0c77a100-7425-11ea-83cc-d764f6a65ef9.JPG)
