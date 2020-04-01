@@ -2,6 +2,7 @@
 
 * [Software Purpose](#software-purpose)
 * [Requirements](#requirements)
+* [Program Flow](#program-flow)
 
 ## Software Purpose
 
@@ -33,3 +34,10 @@ A strategic airlift input generator will be developed to address this deficiency
    4. All configuration inputs will be validated.
 6. Produce formatted output files to use as the inputs for the strategic airlift simulator. It will include an XML file describing the scenario and a text file describing the initial state for each scenario iteration.
 7. Develop further integration test cases to make sure the scenario generator functions correctly. The first release will be focused on unit testing and ensuring the process works with a single static initial state. Further tests will be required to cover the breath of initial state combinations.
+
+## Program Flow
+
+The following chart depicts the flow of the program.  Please note the following:
+1.	Features in release 1 are identified by a solid black line around the feature.  Features in release 2 are identified by a dashed blue line around the feature.
+2.	The group member responsible for a feature is listed in brackets below the feature name on the flow chart.
+3.	The main function of the feature is noted in square brackets and matches the function descriptions in the sections following the flowchart.
