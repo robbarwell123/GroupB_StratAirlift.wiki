@@ -50,13 +50,7 @@ if (value == 1) {
 
 ## Extended by Project Team
 
-1. Typedef shall be used for all structures.
-2. The following pre/post fixes will be used:
-   1. Pointers shall start with p_
-   2. Pointers to pointers shall start with pp_
-   3. Global variables shall start with g_
-   4. Typedef structures shall end with _t
-3. Files shall use unix line endings.
+1. Files shall use unix line endings.
 
 ## Doxygen
 
