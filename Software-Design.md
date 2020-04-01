@@ -2,6 +2,7 @@
 
 * [Software Purpose](#software-purpose)
 * [Requirements](#requirements)
+* [Release Schedule](#release-schedule)
 * [Program Flow](#program-flow)
 
 ## Software Purpose
@@ -34,6 +35,18 @@ A strategic airlift input generator will be developed to address this deficiency
    4. All configuration inputs will be validated.
 6. Produce formatted output files to use as the inputs for the strategic airlift simulator. It will include an XML file describing the scenario and a text file describing the initial state for each scenario iteration.
 7. Develop further integration test cases to make sure the scenario generator functions correctly. The first release will be focused on unit testing and ensuring the process works with a single static initial state. Further tests will be required to cover the breath of initial state combinations.
+
+## Release Schedule
+
+The software will be developed and released in two versions. The first version will focus
+on implementing the core features and the second version will focus on flexible
+configuration and formatted outputs.
+
+The first version will include requirements 1, 2, 3, and 4 from the list above. The
+generator initial state will remain static and always produce a single scenario with 6
+locations attached to an initial state of Trenton Ontario connected to Cologne Germany.
+
+The second version will include requirements 5, 6, and 7 from the list above.
 
 ## Program Flow
 
