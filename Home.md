@@ -7,11 +7,10 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 
 # User Documentation
 * [[Software Design]]
+* [[Feature Descriptions]]
 * [[Aiport Data File]]
 
 # Developer Documentation
 * [[Coding Conventions]]
+* [[Feature Details]]
 * [[Testing Strategy]]
-* [[Output File Description]]
-  * [Distance text file]()
-  * [DEVS XML file]()
