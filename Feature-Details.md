@@ -6,6 +6,7 @@ Specific details about each feature can be found in the detailed developer docum
 * [Common Structures](#common-structures)
 * [Read Config File](#read-config-file)
 * [Calculate Shortest Path](#calculate-shortest-path)
+* [Parse Airports](#parse-airports)
 
 ## Common Notes
 
@@ -41,3 +42,9 @@ For release 1 parse_config returns the my_state variable populated with the defa
 int calc_shortest_path(struct STATE *my_state, struct PATH **my_paths)
 
 When calc_shortest_path is called it is assumed the state structure has been populated with the random airports and the distance matrix has been calculated.  This function outputs my_paths.
+
+## Parse Airports
+
+int parse_airports(char *airport_file,struct AIRPORT** my_airports)
+
+When calc_shortest_path is called it creates a 2D array of struct. The function returns -1 represents an error or returns 0 if a 2D array of structs of Airports in the airports.csv file is created.
