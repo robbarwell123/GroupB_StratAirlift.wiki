@@ -3,7 +3,7 @@
 * [Common Functions](#common-functions)
 * [Read Config File](#read-config-file)
 * [Calculate Shortest Path](#calculate-shortest-path)
-* [Parse Airports](#parse-airports)
+* [Read Airport File](#parse-airports)
 
 ## Common Functions
 
@@ -33,7 +33,7 @@ airlift simulator.
 Dijkstra's algorithm will be used to calculate the shortest path between all nodes
 using the adjacency matrix.
 
-## Parse Airports
+## Read Airport File
 
 The following functions support a number of functions throughout the program:
 1. get_field - This function gets each field from the airports csv file for the items Airports Struct;
