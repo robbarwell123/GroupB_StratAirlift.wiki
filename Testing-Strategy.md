@@ -5,6 +5,7 @@ Specific details about the testing of each feature can be found in the detailed 
 * [Common Functions](#common-functions)
 * [Read Config File](#read-config-file)
 * [Calculate Shortest Path](#calculate-shortest-path)
+* [Read Airport File](#parse-airports)
 
 ## Common Notes
 
@@ -27,3 +28,10 @@ function:
 1. A basic scenario with a main operating base connection from Trenton Ontario
 to Cologne Germany and additional locations in Nairobi Kenya, Glasgow
 Scotland, and Bogota Colombia.
+
+## Read Airport File
+
+The following scenarios will be used to validate the function:
+1. No valid airport file;
+2. An airport file with different length rows; and
+3. An airport file with a known number of airports including all types.
