@@ -37,6 +37,19 @@ int parse_config(struct AIRPORT **my_airports, char *config_file, struct STATE *
 
 For release 1 parse_config returns the my_state variable populated with the default options from the requirement document.  config_file is ignored and any valid character array can be passed.  It assumes my_airports includes at least CYTR and EDDK.
 
+For release 2 parse_config assumes the following pre-conditions:
+1.	The configuration file shall exist and be accessible to the program;
+2.	The common airport list shall be complete and include the airports required by the configuration file; 
+3.	The state variable will be initialized and passed to the function; and
+4.	The configuration file shall conform to the format specified in the user documentation.  
+
+It will produce the following post-conditions:
+1.	The my_state variable shall be populated with:
+  *.	The default value if no parameter exists in the configuration file; or
+  *.	The value specified in the configuration file.
+2.	The initial distance_matrix in the my_state variable shall be correctly calculated.
+
+
 ## Calculate Shortest Path
 
 int calc_shortest_path(struct STATE *my_state, struct PATH **my_paths)
