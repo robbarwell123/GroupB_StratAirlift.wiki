@@ -21,6 +21,8 @@ For release 1 the configuration parameters are set to the default parameters fro
 * Number of locations: 7
 * Connections: CYTR to EDDK
 
+For release 2 the configuration parameters can be set from a configuration file.  Please see the configuration file page for details and error codes.
+
 ## Calculate Shortest Path
 
 This feature is used to calculate the shortest path between all nodes. This
