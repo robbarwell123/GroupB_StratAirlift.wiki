@@ -28,3 +28,13 @@ connections=CYTR:EDDK
 ```
 
 ## Error Codes
+
+* CONFIG_OK (0) - No errors, everything is parsed correctly.
+* CONFIG_FILE_ERROR (-1) - File does not exist.
+* CONFIG_STATE_ERROR (-2) - my_state is not set.
+* CONFIG_KEY_ERROR (-3) - Unknown parameter in file.
+* CONFIG_SCENARIO_ERROR (-4) - Number of scenarios is outside valid values.
+* CONFIG_LOCATION_ERROR (-5) - Number of locations is outside valid values.
+* CONFIG_DISTRIBUTION_ERROR (-6) - Distribution doesn't add to 1 or includes invalid continent.
+* CONFIG_BASE_ERROR (-7) - Base doesn't exist in the common airport list.
+* CONFIG_SET_DEFAULT_ERROR (-8) - Unable to set default values.
