@@ -8,7 +8,9 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 # User Documentation
 * [[Software Design]]
 * [[Feature Descriptions]]
-* [[Aiport Data File]]
+* Files
+  * [[Aiport Data File]]
+  * [[Configuration File]]
 
 # Developer Documentation
 * [[Coding Conventions]]
