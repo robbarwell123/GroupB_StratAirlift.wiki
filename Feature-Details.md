@@ -45,10 +45,9 @@ For release 2 parse_config assumes the following pre-conditions:
 
 It will produce the following post-conditions:
 1.	The my_state variable shall be populated with:
-  *.	The default value if no parameter exists in the configuration file; or
-  *.	The value specified in the configuration file.
+  a.	The default value if no parameter exists in the configuration file; or
+  b.	The value specified in the configuration file.
 2.	The initial distance_matrix in the my_state variable shall be correctly calculated.
-
 
 ## Calculate Shortest Path
 
