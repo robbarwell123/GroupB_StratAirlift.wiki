@@ -21,7 +21,9 @@ Testing of common functions is assumed through other test cases.  If the common 
 
 For release 1 no testing of parse_config was conducted since it only returns a hard coded data structure.
 
-For release 2 black box testing will be used to conduct the following test using the common airport list from [https://ourairports.com/data/](https://ourairports.com/data/).
+For release 2 black box testing will be used to conduct the following tests using the common airport list from [https://ourairports.com/data/](https://ourairports.com/data/).
+
+Details about configuration file format and error codes can be found at [[Configuration File]].
 
 1.	Test 1 – Configuration file doesn’t exist
 The function will be called with a configuration file that doesn’t exist.  Expect the function to return a CONFIG_FILE_ERROR error code.
