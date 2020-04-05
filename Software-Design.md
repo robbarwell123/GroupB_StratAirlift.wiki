@@ -4,6 +4,7 @@
 * [Requirements](#requirements)
 * [Release Schedule](#release-schedule)
 * [Program Flow](#program-flow)
+* [Flowchart Process](#flowchart-process)
 
 ## Software Purpose
 
@@ -56,3 +57,7 @@ The following chart depicts the flow of the program.  Please note the following:
 3.	The main function of the feature is noted in square brackets and matches the function descriptions in the sections following the flowchart.
 
 ![flowchart](https://user-images.githubusercontent.com/32127942/78173027-0c77a100-7425-11ea-83cc-d764f6a65ef9.JPG)
+
+## Flowchart Process
+
+The program will start with the main function which takes command line arguments and carries out error checking. The common airport file will be read and filtered to categories that support the Hercules and Globemaster aircrafts. This list will be further sent as an input for the random location generation. The locations generated will be mapped to the existing supply base (node) locations from the set scenario which is in the configuration file. The shortest path will be calculated between the locations generated and the supply bases (nodes) and its result will be an output file for the strategic airlift simulator.
