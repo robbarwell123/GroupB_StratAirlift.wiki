@@ -9,7 +9,7 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 * [[Software Design]]
 * [[Feature Descriptions]]
 * Files
-  * [[Aiport Data File]]
+  * [[Airport Data File]]
   * [[Configuration File]]
 
 # Developer Documentation
