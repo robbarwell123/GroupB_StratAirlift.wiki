@@ -63,7 +63,7 @@ Column 5 representing Next Latitude
 Column 6 representing Next Longitude
 Column 7 representing Aircraft Type
 ```
-## Example on Function Input and Output
+## Example on Function Input and Output (Work in progress)
 | Function Name       | Description Type with example                                             |
 | :-------------------| :------------------------------------------------------------------------ |
 | `parse_airports`    | Input -  (Accepting Integer values ranging from...Example, 2)             |
@@ -73,7 +73,7 @@ Column 7 representing Aircraft Type
 | `calc_shortest_path`| Input -  (Accepting Integer values that are multiples of 7m...Example, 2) |
 
 
-## Cases that will not work
+## Cases that will not work (Work in progress)
 
 
 
