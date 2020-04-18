@@ -3,10 +3,10 @@
 **Table of Contents**
 
 - [Introduction](#introduction)
-- [How to Compile](#howtocompile)
-- [How to Use](#howtouse)
-- [Examples on Input and Output](#examplesoninputandoutput)
-- [Cases that will not work](#casesthatwillnotwork)
+- [How to Compile](#how-to-compile)
+- [How to Use](#how-to-use)
+- [Examples on Input and Output](#examples-on-input-and-output)
+- [Cases that will not work](#cases-that-will-not-work)
 
 ## Introduction
 
