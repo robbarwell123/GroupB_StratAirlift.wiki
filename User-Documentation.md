@@ -32,10 +32,10 @@ The following Provide step by step guide to use the project:
     XX;
 ## Examples on Input and Output
 
-| Function Name| Description Type & Example                                        |
-| :--------    | :---------------------------------------------------------------- |
-| `diy`        | Input -  (Accepting Integer values ranging from...Example, 2)     |
-| `nobody`     | Output - (Accepting Integer values ranging from...Example, 2)     |
+| Function Name| Description Type with example                                                    |
+| :--------    | :---------------------------------------------------------------------------- |
+| `diy`        | Input -  (Accepting Integer values ranging from...Example, 2)                 |
+| `nobody`     | Output - (Accepting Integer values that are multiples of 7m...Example, 2)     |
 
 Below is screen shot of output
  
