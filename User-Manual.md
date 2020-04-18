@@ -3,7 +3,7 @@
 **Table of Contents**
 
 - [Introduction](#introduction)
-- [How to Compile](#how to compile)
+- [How to Compile](#howtocompile)
 
 ## Introduction
 
