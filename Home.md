@@ -8,6 +8,7 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 # User Documentation
 * [[Software Design]]
 * [[How to Compile]]
+* [[How to Use]]
 * [[Feature Descriptions]]
 * Files
   * [[Airport Data File]]
