@@ -5,18 +5,7 @@ The README and quick overview of the Strategic Airlift Input Generator is part o
 Any questions about this project can be directed to [Rob Barwell](mailto:robbarwell@carleton.cmail.ca)
 
 
-# User Documentation
-* [[Software Design]]
-* [[How to Compile]]
-* [[How to Use]]
-* [[Examples on Input and Output]]
-* [[Cases that will not work]]
-* [[Feature Descriptions]]
-* Files
-  * [[Airport Data File]]
-  * [[Configuration File]]
+# Documentation
+* [[User Manual]]
+* [[Developer Manual]]
 
-# Developer Documentation
-* [[Coding Conventions]]
-* [[Feature Details]]
-* [[Testing Strategy]]
