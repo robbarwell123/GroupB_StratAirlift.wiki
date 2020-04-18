@@ -3,9 +3,10 @@
 **Table of Contents**
 
 - [Introduction](#introduction)
-- [How to Compile](#how to compile)
-- [How to Use](#how to use)
-- [Examples on Input and Output](#examples on input and output)
+- [How to Compile](#howtocompile)
+- [How to Use](#howtouse)
+- [Examples on Input and Output](#examplesoninputandoutput)
+- [Cases that will not work](#casesthatwillnotwork)
 
 ## Introduction
 
@@ -33,18 +34,16 @@ The following Provide step by step guide to use the project:
 
 | Function Name| Description Type & Example                                        |
 | :--------    | :---------------------------------------------------------------- |
-| `diy`        | Input - It accepts Integer values ranging from...(For Example, 2) |
-| `nobody`     | Was the image built to run as a user who is not root?             |
+| `diy`        | Input -  (Accepting Integer values ranging from...Example, 2)     |
+| `nobody`     | Output - (Accepting Integer values ranging from...Example, 2)     |
 
 Below is screen shot of output
  
 ![Output capture](/assets/images/tux.png)
 
+## Cases that will not work
+
 * [[Software Design]]
-* [[How to Compile]]
-* [[How to Use]]
-* [[Examples on Input and Output]]
-* [[Cases that will not work]]
 * [[Feature Descriptions]]
 * Files
   * [[Airport Data File]]
