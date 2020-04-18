@@ -14,7 +14,7 @@
 - [Features to be developed further](#features-to-be-developed-further)
 
 
-## 1.  Software Overview
+##  Software Overview
 
 ### Existing Method
 
@@ -24,7 +24,7 @@ In 2019 the strategic airlift simulator was developed to explore questions raise
 
 A strategic airlift input generator will be developed to address this deficiency by being able to create scenarios automatically as defined by the user through a configuration file. The configuration file will specify the initial state of the generator, the number of locations the user wants to generate, connections to main logistic bases and the number of scenarios to generate. Further details about the initial state are captured in the requirements section. It will output scenario configuration files which the strategic airlift simulator can use to run simulations. Each scenario starts with a set of main logistical supply bases which are connected through existing flight paths. For example, there might be two locations, one in Trenton Ontario and the other in Cologne Germany which are connected. The generator will then add in random airports and connect them to the closest main logistical supply base. The result of this will be a graph that denotes the supply chain between Canada and operations around the globe for a given scenario. This software will be focused solely on the input generator as the strategic airlift simulator already exists and is out of scope for this project. 
 
-## 2. Design Requirements
+##  Design Requirements
 
 1. Use a common list of airports on the internet to validate the generator‘s initial main logistics bases and select random airports for use in a scenario. Recommended source: https://ourairports.com/data/.
    1. This list needs to be filtered to only include airports suitable for CC130 Hercules and CC-117 Globemaster operations. In the recommended source this is defined as airports of type medium and large.
@@ -45,7 +45,7 @@ A strategic airlift input generator will be developed to address this deficiency
 6. Produce formatted output files to use as the inputs for the strategic airlift simulator. It will include an XML file describing the scenario and a text file describing the initial state for each scenario iteration.
 7. Develop further integration test cases to make sure the scenario generator functions correctly. The first release will be focused on unit testing and ensuring the process works with a single static initial state. Further tests will be required to cover the breath of initial state combinations.
 
-## 3. Release Schedule
+## Release Schedule
 
 The software was developed and released in two versions. The first version focused
 on implementing the core features and the second version focused on flexible
@@ -57,7 +57,7 @@ locations attached to an initial state of Trenton Ontario connected to Cologne G
 
 The second version included requirements 5, 6, and 7 from the list above.
 
-## 4. Program Flowchart Process
+## Program Flowchart Process
 
 The following chart depicts the flow of the program.  Please note the following:
 1.	Features in release 1 are identified by a solid black line around the feature.  Features in release 2 are identified by a dashed blue line around the feature.
@@ -69,7 +69,7 @@ The following chart depicts the flow of the program.  Please note the following:
 The program will start with the main function which takes command line arguments and carries out error checking. The common airport file will be read and filtered to categories that support the Hercules and Globemaster aircrafts. This list will be further sent as an input for the random location generation. The locations generated will be mapped to the existing supply base (node) locations from the set scenario which is in the configuration file. The shortest path will be calculated between the locations generated and the supply bases (nodes) and its result will be an output file for the strategic airlift simulator.
 
 
-## 5. Coding Language and Convention
+## Coding Language and Convention
 
 This program was developed using C-language, designed to be compiled using a relatively straightforward compiler to provide low-level access to memory and minimal runtime support.
 
@@ -128,7 +128,7 @@ if (value == 1) {
 Doxygen comments shall start with /**
 
 
-## 6. Feature Details
+## Feature Details
 
 This covers a broad description detail about the technical implementation.
 
@@ -192,8 +192,83 @@ int parse_airports(char *airport_file,struct AIRPORT** my_airports)
 When parse_airports is called it creates a 2D array of struct. The function returns -1 represents an error or returns 0 if a 2D array of structs of Airports in the airports.csv file is created.
 
 
-## 7. Function Input and Output
+## Function Input and Output
 
-* [[Coding Conventions]]
-* [[Feature Details]]
+
+## Testing Strategy
+
+This covers description about the testing implementation.
+
+* [Common Functions](#common-functions)
+* [Read Config File](#read-config-file)
+* [Calculate Shortest Path](#calculate-shortest-path)
+* [Read Airport File](#parse-airports)
+
+## Common Notes
+
+1. All functions typically return 0 to indicate success and other values to indicate failure.
+2. All testing is black box testing.
+3. All test can be run from a single executable.
+
+## Common Functions
+
+Testing of common functions is assumed through other test cases.  If the common functions are incorrect it will appear as failed test cases else where.
+
+## Read Config File
+
+For release 1 no testing of parse_config was conducted since it only returns a hard coded data structure.
+
+For release 2 black box testing will be used to conduct the following tests using the common airport list from [https://ourairports.com/data/](https://ourairports.com/data/).
+
+Details about configuration file format and error codes can be found at [[Configuration File]].
+
+1.	Test 1 – Configuration file doesn’t exist
+The function will be called with a configuration file that doesn’t exist.  Expect the function to return a CONFIG_FILE_ERROR error code.
+
+2.	Test 2 – my_state not NULL
+The function will be called with the my_state variable not initialized to NULL.  Expect the function to return a CONFIG_STATE_ERROR error code.
+
+3.	Test 3 – Invalid parameter / value pair
+The function will be called with a configuration file that includes invalid parameter / value pairs.  The two cases which will be tested are 3A - a parameter that doesn’t exist (“dummy_param”) and 3B - a value without a parameter (“:dummy_value”).  Expect the function to return a CONFIG_KEY_ERROR error code for both cases.
+
+4.	Test 4 – Blank line
+The function will be called with a configuration file that includes a blank line.  Expect the function to return a CONFIG_KEY_ERROR error code.
+
+5.	Test 5 – Invalid number_of_scenarios
+The function will be called with a configuration file that includes 5A - a word for number_of_scenarios and 5B - a value outside the expected range (15 000).  Expect the function to return a CONFIG_SCENARIO_ERROR error code for both cases.
+
+6.	Test 6 – Invalid number_of_locations
+The function will be called with a configuration file that includes 6A - a word for number_of_locations and 6B - a value outside the expected range (200).  Expect the function to return a CONFIG_LOCATION_ERROR error code for both cases.
+
+7.	Test 7 – Invalid location_distribution continent code
+The function will be called with an invalid continent code (“DC”).  Expect the function to return a CONFIG_DISTRIBUTION_ERROR error code.
+
+8.	Test 8 – Invalid location_distribution sum
+The function will be called with a distribution that adds to 0.7.  Expect the function to return a CONFIG_DISTRIBUTION_ERROR error code.
+
+9.	Test 9 – Invalid connections list
+The function will be called with invalid airport connections (“CYTR:DUMMYICAO”).  Expect the function to return a CONFIG_BASE_ERROR error code.
+
+10.	Test 10 – Valid config file
+The function will be called with a valid configuration file and a check will be done to ensure my_state reflects the known configuration file.  This includes ensure the distance_matrix is correctly calculated.
+
+11.	Test 11 – Default values
+The function will be called with a blank configuration file and a check will be done to ensure my_state reflects the known default configuration.
+
+
+## Calculate Shortest Path
+
+The following scenarios will be used to validate the calculate shortest path
+function:
+1. A basic scenario with a main operating base connection from Trenton Ontario
+to Cologne Germany and additional locations in Nairobi Kenya, Glasgow
+Scotland, and Bogota Colombia.
+
+## Read Airport File
+
+The following scenarios will be used to validate the function:
+1. No valid airport file;
+2. An airport file with different length rows; and
+3. An airport file with a known number of airports including all types.
+
 * [[Testing Strategy]]
