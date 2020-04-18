@@ -9,6 +9,8 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 * [[Software Design]]
 * [[How to Compile]]
 * [[How to Use]]
+* [[Examples on Input and Output]]
+* [[Cases that will not work]]
 * [[Feature Descriptions]]
 * Files
   * [[Airport Data File]]
