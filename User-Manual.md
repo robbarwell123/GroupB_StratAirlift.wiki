@@ -3,9 +3,8 @@
 **Table of Contents**
 
 - [Introduction](#introduction)
-- [Contributing](#contributing)
+- [How to Compile](#how to compile)
 
-* [[Introduction]]
 * [[Software Design]]
 * [[How to Compile]]
 * [[How to Use]]
