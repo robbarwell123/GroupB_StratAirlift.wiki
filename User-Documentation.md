@@ -5,7 +5,7 @@
 - [Introduction](#introduction)
 - [How to Compile](#how-to-compile)
 - [How to Use](#how-to-use)
-- [Examples on Input and Output](#examples-on-input-and-output)
+- [Examples on Program Input and Output](#examples-on-program-input-and-output)
 - [Cases that will not work](#cases-that-will-not-work)
 
 ## Introduction
@@ -17,45 +17,34 @@ Strategic Airlift Input Generator uses a specified list or [common list of airpo
 ## How to Compile
 
 The following lists the step by step procedure on how to get program running:
-1. Copy or [clone repository files](https://github.com/robbarwell123/GroupB_StratAirlift.wiki.git)
-2. Ensure that program is initialized using `make clean` to remove all build artifacts;
-3. Compile by using `make app` to build the application;
-4. Test the program using `make test` to build test application;
+1.  Copy or [clone repository files](https://github.com/robbarwell123/GroupB_StratAirlift.wiki.git)
+2.  Ensure that program is initialized using `make clean` to remove all build artifacts;
+3.  Compile by using `make app` to build the application;
+4.  Test the program using `make test` to build test application;
 
 
 **Note:** DEBUG can be enabled by appending `DEBUG=1` to the make command (i.e. `make DEBUG=1`)
 
-### Run Application
+## How to Use
 
-The application can be run with default values using the following command: `./bin/StratAirliftInit.exe`.
+The following Provide step by step guide to use the project:
+1.  Ensure that user is within main directory: \GroupB_StratAirlift;
+2.  Use Batch prompt rooting in the main directory; 
+3.  Run program with default values using the following command: `./bin/StratAirliftInit.exe`
+4.  Execute the application in the `bin` directory with `StratAirliftInit.exe`for option with user defined values;
 
-To run the application with user defined values you need to execute the application in the `bin` directory with `StratAirliftInit.exe` and one or more of the command line options.
+To run the application with user defined values you need to  and one or more of the command line options.
 
 * `-c` (Optional) Followed by the configuration file you want to use.
 * `-d` (Optional) Followed by the common list of airports you want to use.
 * `-o` (Optional) The output directory to place the scenario files.  Will default to `output_folder` if this option is not specified.
 * `-v` (Optional) Will display the current version of the program and terminate regardless of other options specified.
 
-Additional details can be found in the [user documentation](https://github.com/robbarwell123/GroupB_StratAirlift/wiki).
 
-### Test Application
+## Example on Program Input and Output
 
-Use `./bin/StratAirliftInit_Test.exe` to run all tests.  The results are displayed to stdout.  If you want to save the results to a file append "`> results.txt`" to the command.
-
-
-
-
-## How to Use
-
-The following Provide step by step guide to use the project:
-
-    Locate file name XX within folder YY;
-    XX;
-    XX;
-    XX;
-## Examples on Input and Output
-
-| Function Name| Description Type with example                                                    |
+## Example on Function Input and Output (to be moved to developer doc.)
+| Function Name| Description Type with example                                                 |
 | :--------    | :---------------------------------------------------------------------------- |
 | `diy`        | Input -  (Accepting Integer values ranging from...Example, 2)                 |
 | `nobody`     | Output - (Accepting Integer values that are multiples of 7m...Example, 2)     |
