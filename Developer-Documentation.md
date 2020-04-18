@@ -4,8 +4,9 @@
 
 - [Software Overview](#software-overview)
 - [Design Requirements](#design-requirements)
-- [Coding Language](#coding-language)
-- [Coding Conventions](#coding-conventions)
+- [Release Schedule](#release-schedule)
+- [Program Flowchart Process](#program-flowchart-process)
+- [Coding Language and Convention](#coding-language-and-convention)
 - [Function Input and Output](#Function-input-and-output)
 - [Feature Details](#feature-details)
 - [Testing Strategy](#testing-strategy)
@@ -56,7 +57,7 @@ locations attached to an initial state of Trenton Ontario connected to Cologne G
 
 The second version will include requirements 5, 6, and 7 from the list above.
 
-## Program Flow
+## Program Flowchart Process
 
 The following chart depicts the flow of the program.  Please note the following:
 1.	Features in release 1 are identified by a solid black line around the feature.  Features in release 2 are identified by a dashed blue line around the feature.
@@ -65,9 +66,69 @@ The following chart depicts the flow of the program.  Please note the following:
 
 ![flowchart](https://user-images.githubusercontent.com/32127942/78173027-0c77a100-7425-11ea-83cc-d764f6a65ef9.JPG)
 
-## Flowchart Process
-
 The program will start with the main function which takes command line arguments and carries out error checking. The common airport file will be read and filtered to categories that support the Hercules and Globemaster aircrafts. This list will be further sent as an input for the random location generation. The locations generated will be mapped to the existing supply base (node) locations from the set scenario which is in the configuration file. The shortest path will be calculated between the locations generated and the supply bases (nodes) and its result will be an output file for the strategic airlift simulator.
+
+
+## Coding Language and Convention
+
+This program was developed using C-language, designed to be compiled using a relatively straightforward compiler to provide low-level access to memory and minimal runtime support.
+
+The coding conventions used in this project were initially specified by Prof Ruiz of SYSC5709 at Carleton University as part of the project requirements and extended with additional requirements by the project team members.
+
+* [Convention Defined by Project Requirements](#convention-defined-by-project-requirements)
+* [Convention Extended by Project Team](#convention-extended-by-project-team)
+* [Doxygen](#doxygen)
+
+## Convention Defined by Project Requirements
+
+1. Variables and function names:
+   1. All variable and function names shall use snake style (i.e. lower-case letters, numbers, and underscores).
+   2. Names should be self-explanatory.
+   3. Example: `int size_array.`
+2. Constants:
+ 1. All constant names shall use capital letters with "_" separator.
+ 2. Example: `int SIZE`, `#define PI 3.14`
+3. Indentation shall use 4 spaces and not tabs.
+4. If statements:
+   1. Always use curly brackets, even if there is only 1 statement.
+   2. Start curly bracket at the end of the first line. The ending curly bracket should go on a new line in the same column where the if begins.  Example:
+```
+if (value == 1) {
+    value = 2;
+}
+```
+5. Place constants on the right hand side (RHS) in equality/inequality checks. Example: `value == 1`
+6. Order of function parameters shall be: Inputs, Inputs & Outputs, Outputs.
+7. Lines should be less than 80 characters (approx. and indentation does not count towards the 80 characters)
+8. File names:
+   1. Use the .h extension for header files.
+   2. Use the .c for source files.
+   3. The names of files shall be lowercase without spaces to avoid OS conflicts.
+9. Avoid using global variables.
+10. Looping
+    1. Use the simplest and more readable form.
+    2. Always use curly brackets, even if there's only 1 statement.
+    3. Start curly bracket at the end of the first line. The ending curly bracket should go on a new line in the same column as the first letter of the starting curly bracket.
+11. Nesting: following the same criteria as open and close brackets for if statements and loops.
+12. Soft-Coding preferred over Hard-Coding.
+13. All files shall have header guards
+```
+#ifndef __MY_HEADER__
+#define __MY_HEADER__
+...
+#endif // __ MY_HEADER__
+```
+14. Every file shall include all required headers.
+15. Use 0 for integers, 0.0 for reals, NULL for pointers, and '\0' for chars.
+
+## Convention Extended by Project Team
+
+1. Files shall use unix line endings.
+
+## Doxygen
+
+1. Doxygen comments shall start with /**
+
 
 ## Function Input and Output
 
