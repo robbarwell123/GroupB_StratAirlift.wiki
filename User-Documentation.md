@@ -17,10 +17,33 @@ Strategic Airlift Input Generator uses a [common list of airports](https://ourai
 ## How to Compile
 
 The following lists the step by step procedure on how to get program running:
-1. Copy the files :  XX;
-2. XX;
-3. XX;
-4. XX;
+1. Copy or clone repository the files
+2. Ensure that program is initialized using `make clean` to remove all build artifacts;
+3. Compile by using `make app` to build the application;
+4. Test the program using `make test` to build test application;
+
+
+**Note:** DEBUG can be enabled by appending `DEBUG=1` to the make command (i.e. `make DEBUG=1`)
+
+### Run Application
+
+The application can be run with default values using the following command: `./bin/StratAirliftInit.exe`.
+
+To run the application with user defined values you need to execute the application in the `bin` directory with `StratAirliftInit.exe` and one or more of the command line options.
+
+* `-c` (Optional) Followed by the configuration file you want to use.
+* `-d` (Optional) Followed by the common list of airports you want to use.
+* `-o` (Optional) The output directory to place the scenario files.  Will default to `output_folder` if this option is not specified.
+* `-v` (Optional) Will display the current version of the program and terminate regardless of other options specified.
+
+Additional details can be found in the [user documentation](https://github.com/robbarwell123/GroupB_StratAirlift/wiki).
+
+### Test Application
+
+Use `./bin/StratAirliftInit_Test.exe` to run all tests.  The results are displayed to stdout.  If you want to save the results to a file append "`> results.txt`" to the command.
+
+
+
 
 ## How to Use
 
