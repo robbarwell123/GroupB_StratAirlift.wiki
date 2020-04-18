@@ -5,7 +5,7 @@
 - [Introduction](#introduction)
 - [How to Compile](#how-to-compile)
 - [How to Use](#how-to-use)
-- [Examples on Program Input and Output](#examples-on-program-input-and-output)
+- [Example on Program Input and Output](#examples-on-program-input-and-output)
 - [Cases that will not work](#cases-that-will-not-work)
 
 ## Introduction
