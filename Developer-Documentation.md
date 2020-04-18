@@ -7,14 +7,14 @@
 - [Release Schedule](#release-schedule)
 - [Program Flowchart Process](#program-flowchart-process)
 - [Coding Language and Convention](#coding-language-and-convention)
-- [Function Input and Output](#Function-input-and-output)
 - [Feature Details](#feature-details)
+- [Function Input and Output](#Function-input-and-output)
 - [Testing Strategy](#testing-strategy)
 - [File organization](#file-organization)
 - [Features to be developed further](#features-to-be-developed-further)
 
 
-## Software Overview
+## 1.  Software Overview
 
 ### Existing Method
 
@@ -24,7 +24,7 @@ In 2019 the strategic airlift simulator was developed to explore questions raise
 
 A strategic airlift input generator will be developed to address this deficiency by being able to create scenarios automatically as defined by the user through a configuration file. The configuration file will specify the initial state of the generator, the number of locations the user wants to generate, connections to main logistic bases and the number of scenarios to generate. Further details about the initial state are captured in the requirements section. It will output scenario configuration files which the strategic airlift simulator can use to run simulations. Each scenario starts with a set of main logistical supply bases which are connected through existing flight paths. For example, there might be two locations, one in Trenton Ontario and the other in Cologne Germany which are connected. The generator will then add in random airports and connect them to the closest main logistical supply base. The result of this will be a graph that denotes the supply chain between Canada and operations around the globe for a given scenario. This software will be focused solely on the input generator as the strategic airlift simulator already exists and is out of scope for this project. 
 
-## Design Requirements
+## 2. Design Requirements
 
 1. Use a common list of airports on the internet to validate the generator‘s initial main logistics bases and select random airports for use in a scenario. Recommended source: https://ourairports.com/data/.
    1. This list needs to be filtered to only include airports suitable for CC130 Hercules and CC-117 Globemaster operations. In the recommended source this is defined as airports of type medium and large.
@@ -45,19 +45,19 @@ A strategic airlift input generator will be developed to address this deficiency
 6. Produce formatted output files to use as the inputs for the strategic airlift simulator. It will include an XML file describing the scenario and a text file describing the initial state for each scenario iteration.
 7. Develop further integration test cases to make sure the scenario generator functions correctly. The first release will be focused on unit testing and ensuring the process works with a single static initial state. Further tests will be required to cover the breath of initial state combinations.
 
-## Release Schedule
+## 3. Release Schedule
 
-The software will be developed and released in two versions. The first version will focus
-on implementing the core features and the second version will focus on flexible
+The software was developed and released in two versions. The first version focused
+on implementing the core features and the second version focused on flexible
 configuration and formatted outputs.
 
-The first version will include requirements 1, 2, 3, and 4 from the list above. The
-generator initial state will remain static and always produce a single scenario with 6
+The first version included requirements 1, 2, 3, and 4 from the list above. The
+generator initial state remained static and always produced a single scenario with 6
 locations attached to an initial state of Trenton Ontario connected to Cologne Germany.
 
-The second version will include requirements 5, 6, and 7 from the list above.
+The second version included requirements 5, 6, and 7 from the list above.
 
-## Program Flowchart Process
+## 4. Program Flowchart Process
 
 The following chart depicts the flow of the program.  Please note the following:
 1.	Features in release 1 are identified by a solid black line around the feature.  Features in release 2 are identified by a dashed blue line around the feature.
@@ -69,7 +69,7 @@ The following chart depicts the flow of the program.  Please note the following:
 The program will start with the main function which takes command line arguments and carries out error checking. The common airport file will be read and filtered to categories that support the Hercules and Globemaster aircrafts. This list will be further sent as an input for the random location generation. The locations generated will be mapped to the existing supply base (node) locations from the set scenario which is in the configuration file. The shortest path will be calculated between the locations generated and the supply bases (nodes) and its result will be an output file for the strategic airlift simulator.
 
 
-## Coding Language and Convention
+## 5. Coding Language and Convention
 
 This program was developed using C-language, designed to be compiled using a relatively straightforward compiler to provide low-level access to memory and minimal runtime support.
 
@@ -79,7 +79,7 @@ The coding conventions used in this project were initially specified by Prof Rui
 * [Convention Extended by Project Team](#convention-extended-by-project-team)
 * [Doxygen](#doxygen)
 
-## Convention Defined by Project Requirements
+### Convention Defined by Project Requirements
 
 1. Variables and function names:
    1. All variable and function names shall use snake style (i.e. lower-case letters, numbers, and underscores).
@@ -121,16 +121,78 @@ if (value == 1) {
 14. Every file shall include all required headers.
 15. Use 0 for integers, 0.0 for reals, NULL for pointers, and '\0' for chars.
 
-## Convention Extended by Project Team
+### Convention Extended by Project Team
+   Files shall use unix line endings.
 
-1. Files shall use unix line endings.
-
-## Doxygen
-
-1. Doxygen comments shall start with /**
+### Doxygen
+Doxygen comments shall start with /**
 
 
-## Function Input and Output
+## 6. Feature Details
+
+This covers a broad description detail about the technical implementation.
+
+* [Common Functions](#common-functions)
+* [Common Structures](#common-structures)
+* [Read Config File](#read-config-file)
+* [Calculate Shortest Path](#calculate-shortest-path)
+* [Read Airport File](#parse-airports)
+
+### Common Notes
+
+1. All functions typically return 0 to indicate success and other values to indicate failure.
+
+### Common Functions
+
+The features below are used to support many features throughout the program.
+1. Standard
+* struct AIRPORT* find_airport(char *id,struct AIRPORT **my_airports)
+* int calc_distance(float lat1, float lon1, float lat2, float lon2)
+2. Debug
+* void print_state(struct STATE *my_state)
+* void print_paths(struct PATH *my_paths) 
+
+### Common Structures
+
+Features throughout the application are supported by the following common data structures:
+
+1. struct AIRPORT - The airport structure is used to represent the common list of airports.
+2. struct STATE - The state structure is used to store the state of the generator.
+3. struct PATH - The path structure is used to represent the shortest path between locations.
+4. struct SIZES - The sizes structure is used to store the size of the dynamic arrays used throughout the program.
+
+### Read Config File
+
+int parse_config(struct AIRPORT **my_airports, char *config_file, struct STATE *my_state)
+
+For release 1 parse_config returns the my_state variable populated with the default options from the requirement document.  config_file is ignored and any valid character array can be passed.  It assumes my_airports includes at least CYTR and EDDK.
+
+For release 2 parse_config assumes the following pre-conditions:
+1.	The configuration file shall exist and be accessible to the program;
+2.	The common airport list shall be complete and include the airports required by the configuration file; 
+3.	The state variable will be initialized and passed to the function; and
+4.	The configuration file shall conform to the format specified in the user documentation.  
+
+It will produce the following post-conditions:
+1.	The my_state variable shall be populated with:
+  a.	The default value if no parameter exists in the configuration file; or
+  b.	The value specified in the configuration file.
+2.	The initial distance_matrix in the my_state variable shall be correctly calculated.
+
+### Calculate Shortest Path
+
+int calc_shortest_path(struct STATE *my_state, struct PATH **my_paths)
+
+When calc_shortest_path is called it is assumed the state structure has been populated with the random airports and the distance matrix has been calculated.  This function outputs my_paths.
+
+### Read Airport File
+
+int parse_airports(char *airport_file,struct AIRPORT** my_airports)
+
+When parse_airports is called it creates a 2D array of struct. The function returns -1 represents an error or returns 0 if a 2D array of structs of Airports in the airports.csv file is created.
+
+
+## 7. Function Input and Output
 
 * [[Coding Conventions]]
 * [[Feature Details]]
