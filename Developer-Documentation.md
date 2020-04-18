@@ -2,8 +2,8 @@
 
 **Table of Contents**
 
-- [Introduction](#introduction)
-- [Software Design](#software-design)
+- [Software Overview](#software-overview)
+- [Design Requirements](#design-requirements)
 - [Coding Language](#coding-language)
 - [Coding Conventions](#coding-conventions)
 - [Function Input and Output](#Function-input-and-output)
@@ -13,7 +13,7 @@
 - [Features to be developed further](#features-to-be-developed-further)
 
 
-## Software Purpose
+## Software Overview
 
 ### Existing Method
 
@@ -23,7 +23,7 @@ In 2019 the strategic airlift simulator was developed to explore questions raise
 
 A strategic airlift input generator will be developed to address this deficiency by being able to create scenarios automatically as defined by the user through a configuration file. The configuration file will specify the initial state of the generator, the number of locations the user wants to generate, connections to main logistic bases and the number of scenarios to generate. Further details about the initial state are captured in the requirements section. It will output scenario configuration files which the strategic airlift simulator can use to run simulations. Each scenario starts with a set of main logistical supply bases which are connected through existing flight paths. For example, there might be two locations, one in Trenton Ontario and the other in Cologne Germany which are connected. The generator will then add in random airports and connect them to the closest main logistical supply base. The result of this will be a graph that denotes the supply chain between Canada and operations around the globe for a given scenario. This software will be focused solely on the input generator as the strategic airlift simulator already exists and is out of scope for this project. 
 
-## Requirements
+## Design Requirements
 
 1. Use a common list of airports on the internet to validate the generator‘s initial main logistics bases and select random airports for use in a scenario. Recommended source: https://ourairports.com/data/.
    1. This list needs to be filtered to only include airports suitable for CC130 Hercules and CC-117 Globemaster operations. In the recommended source this is defined as airports of type medium and large.
