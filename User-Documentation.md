@@ -5,7 +5,7 @@
 - [Introduction](#introduction)
 - [How to Compile](#how-to-compile)
 - [How to Use](#how-to-use)
-- [Example on Program Input and Output](#examples-on-program-input-and-output)
+- [Example on Program Output](#examples-on-program-output)
 - [Cases that will not work](#cases-that-will-not-work)
 
 ## Introduction
@@ -41,17 +41,37 @@ To run the application with user defined values you need to  and one or more of 
 * `-v` (Optional) Will display the current version of the program and terminate regardless of other options specified.
 
 
-## Example on Program Input and Output
+## Example on Program Output
+The shortest path is the output file and will be represented as below:
+```
+0/1 1 2 2 48.860286 2.350848 1
+0/1 1 3 2 48.860286 2.350848 1
+0/1 1 4 2 48.860286 2.350848 1
+0/1 2 1 1 44.118014 -77.530404 1
+0/1 2 3 3 33.573109 -7.589843 2
+0/1 2 4 4 59.436962 24.753574 2
+0/1 3 2 2 48.860286 2.350848 2
+0/1 4 2 2 48.860286 2.350848 2
+```
+```
+This is interpreted as:
+Column 1 representing Time – This will always be static as “0/1”;
+Column 2 representing Source Location;
+Column 3 representing Destination Location;
+Column 4 representing Next Location
+Column 5 representing Next Latitude
+Column 6 representing Next Longitude
+Column 7 representing Aircraft Type
+```
+## Example on Function Input and Output
+| Function Name       | Description Type with example                                             |
+| :-------------------| :------------------------------------------------------------------------ |
+| `parse_airports`    | Input -  (Accepting Integer values ranging from...Example, 2)             |
+| `parse_config`      | Output - (Accepting Integer values that are multiples of 7m...Example, 2) |
+| `gen_locations`     | Input -  (Accepting Integer values that are multiples of 7m...Example, 2) |
+| `find_closest`      | Output - (Accepting Integer values that are multiples of 7m...Example, 2) |
+| `calc_shortest_path`| Input -  (Accepting Integer values that are multiples of 7m...Example, 2) |
 
-## Example on Function Input and Output (to be moved to developer doc.)
-| Function Name| Description Type with example                                                 |
-| :--------    | :---------------------------------------------------------------------------- |
-| `diy`        | Input -  (Accepting Integer values ranging from...Example, 2)                 |
-| `nobody`     | Output - (Accepting Integer values that are multiples of 7m...Example, 2)     |
-
-Below is screen shot of output
- 
-![Output capture](/assets/images/tux.png)
 
 ## Cases that will not work
 
