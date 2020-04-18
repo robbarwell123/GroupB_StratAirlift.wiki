@@ -6,6 +6,6 @@ Any questions about this project can be directed to [Rob Barwell](mailto:robbarw
 
 
 # Documentation
-* [[User Manual]]
-* [[Developer Manual]]
+* [[User Documentation]]
+* [[Developer Documentation]]
 
