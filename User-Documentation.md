@@ -12,7 +12,7 @@
 
 Strategic Airlift Input Generator is a complementary input component to the strategic airlift simulator which is used to test Canada's Defence airlifting abilities across the world using defined scenarios. It serves as an input into the simulator by providing the ability to have flexibility in choosing flight scenarios and base locations as compared to the current simulator limitations of fixed scenarios. This input generator enables proper evaluation for investment and logistic planning for military supplies and relief missions. It is also in line with Canadian military’s ability to deliver on its [defence policy](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/canada-defence-policy.html) promises, which requires that there is capacity to support peace and security-  Strong, Secure, Engaged!
 
-Strategic Airlift Input Generator uses a [common list of airports](https://ourairports.com/data/) or specified list, sorts ... It pulls the results from ....; runs it through all of the checks that were requested, and generates a result log for every scenario that the generator passes.
+Strategic Airlift Input Generator uses a specified list or [common list of airports](https://ourairports.com/data/) to compare a selected configuration scenario. It calculates the shortest path results and generates a result log for every scenario that the generator passes.
 
 ## How to Compile
 
