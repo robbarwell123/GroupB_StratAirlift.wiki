@@ -20,7 +20,7 @@ Strategic Airlift Input Generator uses a specified list or [common list of airpo
 ## How to Compile
 
 The following lists the step by step procedure on how to get program running:
-1.  Copy or [clone repository files](https://github.com/robbarwell123/GroupB_StratAirlift.wiki.git)
+1.  Copy or [clone repository files](https://github.com/robbarwell123/GroupB_StratAirlift.git)
 2.  Ensure that program is initialized using `make clean` to remove all build artifacts;
 3.  Compile by using `make app` to build the application;
 4.  Test the program using `make test` to build test application;
