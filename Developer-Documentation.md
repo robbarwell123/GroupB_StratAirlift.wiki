@@ -249,7 +249,7 @@ The program inputs are:
 [Airport File](#airport-data-file) and [Configuration File](#configuration-file-details)
 
 PROGRAM OUTPUT
-The program output are: **locinfo** and **locations** files with sample results in [Example on Program Output](#examples-on-program-output) section
+The program output are: **locinfo** and **locations** files with sample results in [Example on Program Output](#example-on-program-output) section
 
 ## Airport File
 
