@@ -45,7 +45,7 @@ To run the application with user defined values you need to  and one or more of 
 
 
 ## Example on Program Output
-The shortest path is the output file and will be represented as below:
+The locinfo and locations file are the output files and will be represented as below:
 ```
 0/1 1 2 2 48.860286 2.350848 1
 0/1 1 3 2 48.860286 2.350848 1
