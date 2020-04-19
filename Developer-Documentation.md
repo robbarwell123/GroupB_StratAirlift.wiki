@@ -236,7 +236,7 @@ When parse_airports is called it creates a 2D array of struct. The function retu
 
 # Function Input and Output
 
-| Function Name       | Description Type                                                  |
+| Key Function Names  | Description Type                                                  |
 | :-------------------| :-----------------------------------------------------------------|
 | `parse_airports`    | reads the common airport csv list                                 | 
 | `parse_config`      | parses the configuration parameters for scenario                  |
@@ -244,11 +244,11 @@ When parse_airports is called it creates a 2D array of struct. The function retu
 | `find_closest`      | attaches the list of random locations to the closest main base    |
 | `calc_shortest_path`| supports the shortest path calculations using Dijsktra's algorithm|
 
-INPUT FUNCTIONS:
+PROGRAM INPUT
 The program inputs are:
 [Airport File](#airport-data-file) and [Configuration File](#configuration-file-details)
 
-OUTPUT FUNCTIONS: 
+PROGRAM OUTPUT
 The program output are: **locinfo** and **locations** files with sample results in [Example on Program Output](#examples-on-program-output) section
 
 ## Airport File
