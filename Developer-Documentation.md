@@ -288,7 +288,10 @@ This covers description about the testing implementation.
 * [Common Functions](#common-functions)
 * [Read Config File](#read-config-file)
 * [Calculate Shortest Path](#calculate-shortest-path)
+* [Main File](#main-file)
+* [Generate Locations](#generate-locations)
 * [Read Airport File](#parse-airports)
+* [Find Closest](#find-closest)
 
 ### Common Notes
 
@@ -350,12 +353,54 @@ function:
 to Cologne Germany and additional locations in Nairobi Kenya, Glasgow
 Scotland, and Bogota Colombia.
 
+### Main file
+
+Unit testing of main is completed manually by calling the function with different command line options.
+The following are valid command line arguments:
+```
+ * Used by flags 
+ * -c for users to specify the config file
+ * -d for users to specify the common airport file
+ * -o for users to specify the output directory
+ * -v for users to display the program version
+``` 
+main function return 0 if the application executed successfully. Any other number if their was an error.
+
+### Generate Locations
+
+gen_locations returns value 0 to represent successfully generating airports and any other value represents an error.
+
+Black box testing will be used in examining functionality
+1. Function gen_locations will be called specifying 5 locations.  Expect gen_locations to fail where there are not enough locations for the continents. Function will succeed when location to generate is 7 or more
+2. Function gen_locations will be called with my_airports variable that is not populated with enough airports per continent. Expect gen_locations to return NULL. Function will succeed when airport list is populated with at least 7 airports 
+3. Function call with gen_locations with test_dup. Expect gen_locations to fail where there are duplicate locations in array. Function to succeed where airport ID values are none duplicated.
+
+
 ### Read Airport File
+
+parse_airport reads the airport list from the common airport list file. It returns value 0 to represent successfully parsing the airport file and -1 represents an error.
 
 The following scenarios will be used to validate the function:
 1. No valid airport file;
 2. An airport file with different length rows; and
 3. An airport file with a known number of airports including all types.
+
+### Find Closest
+find_closest attaches the list of random locations to the closest main base. It returns value 0 to represent successfully generating the distance matrix and any other value represents an error. Black box testing is used per below:
+
+1. The configuration file should exist and the AIRPORT structure should be populated
+with the common airports then the testcase pass else it fails.
+2. The my_state variable should not be null, all the variables inside the structure
+should be assigned else the testcase fails.
+3. The distance_matrix should be populated correctly, the output adjacency matrix
+should match the expected output then the function returns 0, then the testcase will
+pass.
+4. If the distance matrix is not equal to the expected output then the function returns -1
+and the testcase fails.
+5. The calc_distance function which is called inside the find closest should be able to
+calculate the distance between source and destination airport. It is compared with the
+known values if its equal to the expected output the testcase will pass else it fails.
+
 
 # File Organization
 
