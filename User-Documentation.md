@@ -6,7 +6,8 @@
 - [How to Compile](#how-to-compile)
 - [How to Use](#how-to-use)
 - [Example on Program Output](#examples-on-program-output)
-- [Cases that will not work](#cases-that-will-not-work)
+- [Key Functions](#key-functions)
+- [Cases where program will not work](#cases-where-program-will-not-work)
 
 ## Introduction
 
@@ -63,14 +64,14 @@ Column 5 representing Next Latitude
 Column 6 representing Next Longitude
 Column 7 representing Aircraft Type
 ```
-## Example on Function Input and Output (Work in progress)
-| Function Name       | Description Type with example                                             |
-| :-------------------| :------------------------------------------------------------------------ |
-| `parse_airports`    | Input -  (Accepting Integer values ranging from...Example, 2)             |
-| `parse_config`      | Output - (Accepting Integer values that are multiples of 7m...Example, 2) |
-| `gen_locations`     | Input -  (Accepting Integer values that are multiples of 7m...Example, 2) |
-| `find_closest`      | Output - (Accepting Integer values that are multiples of 7m...Example, 2) |
-| `calc_shortest_path`| Input -  (Accepting Integer values that are multiples of 7m...Example, 2) |
+## Key Functions
+| Function Name       | Description Type                                                                      |
+| :-------------------| :------------------------------------------------------------------------------------ |
+| `parse_airports`    | Function required to support reading the common airport csv list                      |
+| `parse_config`      | Function required to support parsing the configuration parameters for scenario        |
+| `gen_locations`     | Function required to generate random locations based on the parse airport list        |
+| `find_closest`      | Function attaches the list of random locations to the closest main base               |
+| `calc_shortest_path`| Function required to support the shortest path calculations using Dijsktra's algorithm|
 
 
 ## Cases that will not work (Work in progress)
