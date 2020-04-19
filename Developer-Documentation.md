@@ -7,11 +7,10 @@
 - [Program Flowchart Process](#program-flowchart-process)
 - [Coding Language and Convention](#coding-language-and-convention)
 - [Feature Description and Details](#feature-description-and-details)
-- [Configuration File](#configuration-file)
 - [Function Input and Output](#Function-input-and-output)
+- [Example on Program Output](#examples-on-program-output)
 - [Testing Strategy](#testing-strategy)
 - [File Organization](#file-organization)
-- [Features to be developed further](#features-to-be-developed-further)
 
 
 #  Software Overview
@@ -235,7 +234,40 @@ int parse_airports(char *airport_file,struct AIRPORT** my_airports)
 When parse_airports is called it creates a 2D array of struct. The function returns -1 represents an error or returns 0 if a 2D array of structs of Airports in the airports.csv file is created.
 
 
-# Configuration File
+# Function Input and Output
+
+| Function Name       | Description Type                                                  |
+| :-------------------| :-----------------------------------------------------------------|
+| `parse_airports`    | reads the common airport csv list                                 | 
+| `parse_config`      | parses the configuration parameters for scenario                  |
+| `gen_locations`     | generate random locations based on the parse airport list         |
+| `find_closest`      | attaches the list of random locations to the closest main base    |
+| `calc_shortest_path`| supports the shortest path calculations using Dijsktra's algorithm|
+
+INPUT FUNCTIONS:
+The program inputs are:
+[Airport File](#airport-data-file) and [Configuration File](#configuration-file-details)
+
+OUTPUT FUNCTIONS: 
+The program output are: **locinfo** and **locations** files with sample results in [Example on Program Output](#examples-on-program-output) section
+
+## Airport File
+
+The following below are the needed requirements for the airport data file in order the run our code effectively.
+
+1. The airport data file must be a csv file.
+
+2. The airports csv file should have the named columns:
+   1. Column 1 should contain the ID of the airport
+   2. Column 3 should contain the type of airports i.e. the if the airport is small, heliport, closed, medium or large.
+   3. Column 4 should contain the names of the airports.
+   4. Names should be self-explanatory.
+   5. Column 5 should contain the latitude in degree for each airport.
+   6. Column 6 should contain the longitude in degree for each airport.
+   7. Column 8 should contain the Continent for each airport.
+   8. Column 9 should contain the country of location of each airport.
+
+## Configuration File
 
 * [Configuration File Details](#configuration-file-details)
 * [Error Codes](#error-codes)
@@ -276,38 +308,122 @@ connections=CYTR:EDDK
 * CONFIG_BASE_ERROR (-7) - Base doesn't exist in the common airport list.
 * CONFIG_SET_DEFAULT_ERROR (-8) - Unable to set default values.
 
+# Example on Program Output
 
-
-# Function Input and Output
-
-| Function Name       | Description Type                                                  |
-| :-------------------| :-----------------------------------------------------------------|
-| `parse_airports`    | reads the common airport csv list                                 | 
-| `parse_config`      | parses the configuration parameters for scenario                  |
-| `gen_locations`     | generate random locations based on the parse airport list         |
-| `find_closest`      | attaches the list of random locations to the closest main base    |
-| `calc_shortest_path`| supports the shortest path calculations using Dijsktra's algorithm|
+The **locinfo** and **locations** files are the output files and will be represented as below:
+```
+0/1 0 1 1 50.86590 7.14274 1
+0/1 0 2 1 50.86590 7.14274 2
+0/1 0 3 1 50.86590 7.14274 2
+0/1 0 4 4 4.70159 -74.14690 2
+0/1 1 0 0 44.11890 -77.52810 1
+0/1 1 2 2 55.87190 -4.43306 2
+0/1 1 3 3 -1.31924 36.92780 2
+0/1 1 4 0 44.11890 -77.52810 2
+0/1 2 0 1 50.86590 7.14274 2
+0/1 2 1 1 50.86590 7.14274 2
+0/1 2 3 1 50.86590 7.14274 2
+0/1 2 4 1 50.86590 7.14274 2
+0/1 3 0 1 50.86590 7.14274 2
+0/1 3 1 1 50.86590 7.14274 2
+0/1 3 2 1 50.86590 7.14274 2
+0/1 3 4 1 50.86590 7.14274 2
+0/1 4 0 0 44.11890 -77.52810 2
+0/1 4 1 0 44.11890 -77.52810 2
+0/1 4 2 0 44.11890 -77.52810 2
+0/1 4 3 0 44.11890 -77.52810 2
+```
+```
+This is interpreted as:
+Column 1 representing Time – This will always be static as “0/1”;
+Column 2 representing Source Location;
+Column 3 representing Destination Location;
+Column 4 representing Next Location
+Column 5 representing Next Latitude
+Column 6 representing Next Longitude
+Column 7 representing Aircraft Type
+```
 
 ```
-Function: parse_airports
-INPUTS
-get_field
-get_continent
-OUTPUT
-??
-```
-```
-Function: parse_config
-INPUTS
-parse_scenario_number
-parse_location_number
-parse_distribution
-parse_base
-add_airport
-set_default
-split_key_value
-OUTPUT
-N/A
+Location XML
+Notes:
+1.	Details about the location XML file are documented in the Strat Airlift paper located at: https://github.com/robbarwell123/SYSC5104Project/blob/master/Documentation/StratAirliftFinalPaper.pdf
+
+<?xml version="1.0" encoding="UTF-8"?>
+<coupledModel name="Locations">
+	<ports>
+		<port type="in" name="LOC_InputLoads" message_type="oLoad"></port>
+		<port type="in" name="LOC_InputACStatus" message_type="oAircraftStatus"></port>
+		<port type="in" name="LOC_InputPallets" message_type="oPallet"></port>
+		<port type="in" name="LOC_InputLocInfo" message_type="oLocInfo"></port>
+		<port type="out" name="LOC_outLoads" message_type="oLoad"></port>
+ 		<port type="out" name="LOC_outPallets" message_type="oPallet"></port>
+	</ports>
+	<components>
+		<submodel type="atomic" name="CYTR" class_name="Location" xml_implementation="Location.devs">
+			<param type="int" name="iLocID" value="0" />
+			<param type="string" name="sLocName" value="&quot;CFB Trenton&quot;" />
+			<param type="double" name="lat" value="44.1189003" />
+			<param type="double" name="long" value="-77.52809906" />
+		</submodel>
+		<submodel type="atomic" name="EDDK" class_name="Location" xml_implementation="Location.devs">
+			<param type="int" name="iLocID" value="1" />
+			<param type="string" name="sLocName" value="&quot;Cologne Bonn Airport&quot;" />
+			<param type="double" name="lat" value="50.86589813" />
+			<param type="double" name="long" value="7.142739773" />
+		</submodel>
+		<submodel type="atomic" name="EGPF" class_name="Location" xml_implementation="Location.devs">
+			<param type="int" name="iLocID" value="2" />
+			<param type="string" name="sLocName" value="&quot;Glasgow International Airport&quot;" />
+			<param type="double" name="lat" value="55.871899" />
+			<param type="double" name="long" value="-4.43306" />
+		</submodel>
+		<submodel type="atomic" name="HKJK" class_name="Location" xml_implementation="Location.devs">
+			<param type="int" name="iLocID" value="3" />
+			<param type="string" name="sLocName" value="&quot;Jomo Kenyatta International Airport&quot;" />
+			<param type="double" name="lat" value="-1.319239974" />
+			<param type="double" name="long" value="36.92779922" />
+		</submodel>
+		<submodel type="atomic" name="SKBO" class_name="Location" xml_implementation="Location.devs">
+			<param type="int" name="iLocID" value="4" />
+			<param type="string" name="sLocName" value="&quot;El Dorado International Airport&quot;" />
+			<param type="double" name="lat" value="4.70159" />
+			<param type="double" name="long" value="-74.1469" />
+		</submodel>
+	</components>
+	<connections>
+		<eic in_port_coupled="LOC_InputLoads" submodel="CYTR" in_port_submodel="Locations_defs::inLoads" />
+		<eic in_port_coupled="LOC_InputACStatus" submodel="CYTR" in_port_submodel="Locations_defs::inACStatus" />
+		<eic in_port_coupled="LOC_InputPallets" submodel="CYTR" in_port_submodel="Locations_defs::inPallets" />
+		<eic in_port_coupled="LOC_InputLocInfo" submodel="CYTR" in_port_submodel="Locations_defs::inLocInfo" />
+		<eic in_port_coupled="LOC_InputLoads" submodel="EDDK" in_port_submodel="Locations_defs::inLoads" />
+		<eic in_port_coupled="LOC_InputACStatus" submodel="EDDK" in_port_submodel="Locations_defs::inACStatus" />
+		<eic in_port_coupled="LOC_InputPallets" submodel="EDDK" in_port_submodel="Locations_defs::inPallets" />
+		<eic in_port_coupled="LOC_InputLocInfo" submodel="EDDK" in_port_submodel="Locations_defs::inLocInfo" />
+		<eic in_port_coupled="LOC_InputLoads" submodel="EGPF" in_port_submodel="Locations_defs::inLoads" />
+		<eic in_port_coupled="LOC_InputACStatus" submodel="EGPF" in_port_submodel="Locations_defs::inACStatus" />
+		<eic in_port_coupled="LOC_InputPallets" submodel="EGPF" in_port_submodel="Locations_defs::inPallets" />
+		<eic in_port_coupled="LOC_InputLocInfo" submodel="EGPF" in_port_submodel="Locations_defs::inLocInfo" />
+		<eic in_port_coupled="LOC_InputLoads" submodel="HKJK" in_port_submodel="Locations_defs::inLoads" />
+		<eic in_port_coupled="LOC_InputACStatus" submodel="HKJK" in_port_submodel="Locations_defs::inACStatus" />
+		<eic in_port_coupled="LOC_InputPallets" submodel="HKJK" in_port_submodel="Locations_defs::inPallets" />
+		<eic in_port_coupled="LOC_InputLocInfo" submodel="HKJK" in_port_submodel="Locations_defs::inLocInfo" />
+		<eic in_port_coupled="LOC_InputLoads" submodel="SKBO" in_port_submodel="Locations_defs::inLoads" />
+		<eic in_port_coupled="LOC_InputACStatus" submodel="SKBO" in_port_submodel="Locations_defs::inACStatus" />
+		<eic in_port_coupled="LOC_InputPallets" submodel="SKBO" in_port_submodel="Locations_defs::inPallets" />
+		<eic in_port_coupled="LOC_InputLocInfo" submodel="SKBO" in_port_submodel="Locations_defs::inLocInfo" />
+		<eoc submodel="CYTR" out_port_submodel="Locations_defs::outLoads" out_port_coupled="LOC_outLoads" />		
+		<eoc submodel="CYTR" out_port_submodel="Locations_defs::outPallets" out_port_coupled="LOC_outPallets" />		
+		<eoc submodel="EDDK" out_port_submodel="Locations_defs::outLoads" out_port_coupled="LOC_outLoads" />		
+		<eoc submodel="EDDK" out_port_submodel="Locations_defs::outPallets" out_port_coupled="LOC_outPallets" />		
+		<eoc submodel="EGPF" out_port_submodel="Locations_defs::outLoads" out_port_coupled="LOC_outLoads" />		
+		<eoc submodel="EGPF" out_port_submodel="Locations_defs::outPallets" out_port_coupled="LOC_outPallets" />		
+		<eoc submodel="HKJK" out_port_submodel="Locations_defs::outLoads" out_port_coupled="LOC_outLoads" />		
+		<eoc submodel="HKJK" out_port_submodel="Locations_defs::outPallets" out_port_coupled="LOC_outPallets" />		
+		<eoc submodel="SKBO" out_port_submodel="Locations_defs::outLoads" out_port_coupled="LOC_outLoads" />		
+		<eoc submodel="SKBO" out_port_submodel="Locations_defs::outPallets" out_port_coupled="LOC_outPallets" />		
+	</connections>
+</coupledModel>
 ```
 
 # Testing Strategy
@@ -489,5 +605,4 @@ doc/
 README.md
 .gitignore
 ```
-# Features to be developed further
 
