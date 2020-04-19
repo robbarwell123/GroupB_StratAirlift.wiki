@@ -5,7 +5,7 @@
 - [Introduction](#introduction)
 - [How to Compile](#how-to-compile)
 - [How to Use](#how-to-use)
-- [Example on Program Output](#examples-on-program-output)
+- [Example on Program Output](#example-on-program-output)
 - [Key Functions](#key-functions)
 - [Feature Descriptions](#feature-descriptions)
 - [Configuration File](#configuration-file)
