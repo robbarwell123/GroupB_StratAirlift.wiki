@@ -8,7 +8,7 @@
 - [Coding Language and Convention](#coding-language-and-convention)
 - [Feature Description and Details](#feature-description-and-details)
 - [Function Input and Output](#Function-input-and-output)
-- [Example on Program Output](#examples-on-program-output)
+- [Example on Program Output](#example-on-program-output)
 - [Testing Strategy](#testing-strategy)
 - [File Organization](#file-organization)
 
