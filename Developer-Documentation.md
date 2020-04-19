@@ -280,14 +280,35 @@ connections=CYTR:EDDK
 
 # Function Input and Output
 
-| Function Name       | Description Type                                                  | Input      | Output         |
-| :-------------------| :-----------------------------------------------------------------|:-----------|:---------------|
-| `parse_airports`    | reads the common airport csv list                                 |            |                |
-| `parse_config`      | parses the configuration parameters for scenario                  |            |                |
-| `gen_locations`     | generate random locations based on the parse airport list         |            |                |
-| `find_closest`      | attaches the list of random locations to the closest main base    |            |                |
-| `calc_shortest_path`| supports the shortest path calculations using Dijsktra's algorithm|            |                |
+| Function Name       | Description Type                                                  |
+| :-------------------| :-----------------------------------------------------------------|
+| `parse_airports`    | reads the common airport csv list                                 | 
+| `parse_config`      | parses the configuration parameters for scenario                  |
+| `gen_locations`     | generate random locations based on the parse airport list         |
+| `find_closest`      | attaches the list of random locations to the closest main base    |
+| `calc_shortest_path`| supports the shortest path calculations using Dijsktra's algorithm|
 
+```
+Function: parse_airports
+INPUTS
+get_field
+get_continent
+OUTPUT
+??
+```
+```
+Function: parse_config
+INPUTS
+parse_scenario_number
+parse_location_number
+parse_distribution
+parse_base
+add_airport
+set_default
+split_key_value
+OUTPUT
+N/A
+```
 
 # Testing Strategy
 
