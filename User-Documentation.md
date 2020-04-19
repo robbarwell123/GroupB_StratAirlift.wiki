@@ -161,8 +161,74 @@ connections=CYTR:EDDK
 * CONFIG_SET_DEFAULT_ERROR (-8) - Unable to set default values.
 
 
-## Cases where program will not work (in progress)
+## Cases where program will not work properly
 
-1.  Where;
-2.  Where; 
-3.  Where;
+These requirement are to be verified to be in place. Note that The program will **NOT** produce expected result without ensuring the following:
+
+* The airport data file must be a csv file.
+
+* The airports csv file must follow the below named columns:
+   1. Column 1 should contain the ID of the airport
+   2. Column 3 should contain the type of airports i.e. the if the airport is small, heliport, closed, medium or large.
+   3. Column 4 should contain the names of the airports.
+   4. Column 5 should contain the latitude in degree for each airport.
+   5. Column 6 should contain the longitude in degree for each airport.
+   6. Column 8 should contain the Continent for each airport.
+   7. Column 9 should contain the country of location of each airport.
+
+*  Folder and sub-folder organization should be as below:
+```
+makefile
+data/
+  blank.cfg
+  default.cfg
+  airports.csv
+include/
+  main.h
+  gen_locations.h
+  strat_airlift_functions.h
+  data_types.h
+  calc_shortest_path.h
+  common_functions.h
+  parse_airports.h
+  parse_config.h
+src/
+  gen_locations.c
+  main.c
+  calc_shortest_path.c
+  find_closest.c
+  common_functions.c
+  parse_airports.c
+  parse_config.c
+test/include
+  gen_locations_test.h
+  strat_airlift_functions_tests.h
+  find_closest_test.h
+  calc_shortest_path_test.h
+test/src
+  gen_locations_test.c
+  test_main.c
+  calc_shortest_path_test.c
+  find_closest_test.c
+  parse_airports_test.c
+  parse_config_test.c
+test/data
+  3A.cfg
+  3B.cfg
+  4.cfg
+  5A.cfg
+  5b.cfg
+  6A.cfg
+  6B.cfg
+  7.cfg
+  8.cfg
+  9.cfg
+  10.cfg
+  airports_diff_sizes.csv
+  airtports_known_number.csv
+  blank.cfg
+doc/
+  doxygen_config.cfg
+README.md
+.gitignore
+```
